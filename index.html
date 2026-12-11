@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Conecta Empleo: Plataforma web accesible que conecta a Mypes con talento local de forma rápida y transparente." />
+  <title>Conecta Empleo | Talento Local y Mypes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+
+  <!-- Barra de Navegación Principal -->
+  <header class="topbar" role="banner">
+    <div class="container topbar__inner">
+      <div class="brand">
+        <span class="brand__logo" aria-hidden="true">CE</span>
+        <div>
+          <span class="brand__name">Conecta Empleo</span>
+          <span class="brand__tag">Red Mype &amp; Talento Local</span>
+        </div>
+      </div>
+
+      <div class="topbar__controls">
+        <!-- Selector de Rol para demostración UX completa -->
+        <div class="role-switch" role="group" aria-label="Cambiar vista de usuario">
+          <button type="button" class="role-switch__btn is-active" data-role="candidate" aria-pressed="true">
+            Postulante
+          </button>
+          <button type="button" class="role-switch__btn" data-role="employer" aria-pressed="false">
+            Empleador Mype
+          </button>
+        </div>
+
+        <!-- Control de Accesibilidad: Tamaño de fuente -->
+        <button type="button" id="toggle-font-btn" class="btn btn--ghost btn--sm" aria-pressed="false" title="Aumentar tamaño de letra">
+          A+ <span class="sr-only">Aumentar tamaño de texto</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="main">
+    <!-- Hero / Propuesta de Valor -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <span class="badge badge--accent">Empleo formal y cercano en tu distrito</span>
+          <h1 id="hero-title" class="hero__title">Conectamos Mypes verificadas con talento local sin procesos eternos</h1>
+          <p class="hero__subtitle">
+            Encuentra vacantes con salario transparente, horarios claros y respuesta directa del dueño o encargado del negocio.
+          </p>
+          <div class="hero__stats" aria-label="Indicadores clave de la plataforma">
+            <div class="stat-pill">
+              <strong>100%</strong>
+              <span>Mypes con RUC verificado</span>
+            </div>
+            <div class="stat-pill">
+              <strong>1 clic</strong>
+              <span>Postulación sin CV complejo</span>
+            </div>
+            <div class="stat-pill">
+              <strong>&lt; 48 h</strong>
+              <span>Tiempo promedio de respuesta</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tarjeta de Perfil Activo -->
+        <aside class="profile-card" aria-label="Resumen de perfil activo">
+          <div id="candidate-profile-box">
+            <div class="profile-card__header">
+              <div class="avatar" aria-hidden="true">YL</div>
+              <div>
+                <h2 class="profile-card__name">York Llamo</h2>
+                <p class="profile-card__meta">San Miguel, Lima &bull; Disponibilidad inmediata</p>
+              </div>
+            </div>
+            <ul class="profile-card__tags" aria-label="Habilidades destacadas">
+              <li>Atención al cliente</li>
+              <li>Soporte TI / Sistemas</li>
+              <li>Caja y POS</li>
+              <li>Inventario</li>
+            </ul>
+            <div class="profile-card__footer">
+              <span>Perfil completado al <strong>95%</strong></span>
+              <button type="button" id="btn-go-applications" class="link-btn">Ver mis postulaciones &rarr;</button>
+            </div>
+          </div>
+
+          <div id="employer-profile-box" class="is-hidden">
+            <div class="profile-card__header">
+              <div class="avatar avatar--employer" aria-hidden="true">KM</div>
+              <div>
+                <h2 class="profile-card__name">Minimarket &amp; Café Killa</h2>
+                <p class="profile-card__meta">RUC 20608491231 &bull; Mype Verificada</p>
+              </div>
+            </div>
+            <p class="profile-card__desc">
+              Publica vacantes en menos de 2 minutos y gestiona postulantes de tu zona con estados claros.
+            </p>
+            <button type="button" id="btn-open-new-job" class="btn btn--primary btn--full">
+              + Publicar nueva vacante
+            </button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Navegación Secundaria por Pestañas -->
+    <div class="container">
+      <nav class="tabs" role="tablist" aria-label="Secciones principales">
+        <button type="button" role="tab" id="tab-explore" class="tab is-active" aria-selected="true" aria-controls="panel-explore">
+          Explorar Vacantes <span id="badge-jobs-count" class="tab__count">6</span>
+        </button>
+        <button type="button" role="tab" id="tab-applications" class="tab" aria-selected="false" aria-controls="panel-applications">
+          <span id="tab-applications-label">Mis Postulaciones</span>
+          <span id="badge-apps-count" class="tab__count">2</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- PANEL 1: EXPLORAR VACANTES -->
+    <section id="panel-explore" class="container section" role="tabpanel" aria-labelledby="tab-explore">
+      <!-- Barra de Búsqueda y Filtros Multicriterio -->
+      <form id="filter-form" class="filter-bar" role="search" aria-label="Filtrar ofertas laborales">
+        <div class="filter-bar__field filter-bar__field--grow">
+          <label for="search-input" class="filter-bar__label">Puesto, empresa o habilidad</label>
+          <input
+            type="search"
+            id="search-input"
+            class="input"
+            placeholder="Ej. Cajero, asistente, soporte, barista..."
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="filter-bar__field">
+          <label for="filter-district" class="filter-bar__label">Distrito</label>
+          <select id="filter-district" class="select">
+            <option value="all">Todos los distritos</option>
+            <option value="San Miguel">San Miguel</option>
+            <option value="Miraflores">Miraflores</option>
+            <option value="Cercado de Lima">Cercado de Lima</option>
+            <option value="Santiago de Surco">Santiago de Surco</option>
+            <option value="Los Olivos">Los Olivos</option>
+          </select>
+        </div>
+
+        <div class="filter-bar__field">
+          <label for="filter-modality" class="filter-bar__label">Modalidad</label>
+          <select id="filter-modality" class="select">
+            <option value="all">Todas</option>
+            <option value="Presencial">Presencial</option>
+            <option value="Híbrido">Híbrido</option>
+            <option value="Part-Time">Part-Time</option>
+          </select>
+        </div>
+
+        <div class="filter-bar__field">
+          <label for="filter-category" class="filter-bar__label">Rubro Mype</label>
+          <select id="filter-category" class="select">
+            <option value="all">Todos los rubros</option>
+            <option value="Comercio y Ventas">Comercio y Ventas</option>
+            <option value="Gastronomía">Gastronomía</option>
+            <option value="Tecnología y Soporte">Tecnología y Soporte</option>
+            <option value="Logística y Almacén">Logística y Almacén</option>
+          </select>
+        </div>
+      </form>
+
+      <!-- Chips Rápidos -->
+      <div class="quick-chips" role="group" aria-label="Filtros rápidos">
+        <button type="button" class="chip is-active" data-quick="all">Todas las ofertas</button>
+        <button type="button" class="chip" data-quick="saved">Guardadas (<span id="saved-count">0</span>)</button>
+        <button type="button" class="chip" data-quick="immediate">Ingreso inmediato</button>
+        <button type="button" id="btn-reset-filters" class="btn btn--ghost btn--sm">Limpiar filtros</button>
+      </div>
+
+      <!-- Layout Principal: Lista de Tarjetas + Panel de Detalle -->
+      <div class="workspace">
+        <div>
+          <div class="workspace__header">
+            <p id="results-summary" class="results-summary" aria-live="polite">Mostrando 6 vacantes disponibles</p>
+          </div>
+          <div id="jobs-list" class="jobs-grid" role="list"></div>
+        </div>
+
+        <!-- Panel Lateral de Detalle de Oferta -->
+        <aside id="job-detail-panel" class="detail-card" aria-label="Detalle de la vacante seleccionada">
+          <!-- Renderizado dinámico por app.js -->
+        </aside>
+      </div>
+    </section>
+
+    <!-- PANEL 2: SEGUIMIENTO DE POSTULACIONES / GESTIÓN MYPE -->
+    <section id="panel-applications" class="container section is-hidden" role="tabpanel" aria-labelledby="tab-applications">
+      <div class="section-head">
+        <div>
+          <h2 id="tracking-heading" class="section-title">Seguimiento transparente de tus postulaciones</h2>
+          <p id="tracking-subtitle" class="section-desc">
+            Revisa en tiempo real cada etapa del proceso y los comentarios directos de las Mypes.
+          </p>
+        </div>
+        <button type="button" id="btn-reset-demo" class="btn btn--ghost btn--sm">Restaurar datos demo</button>
+      </div>
+
+      <div id="applications-container" class="applications-list"></div>
+    </section>
+  </main>
+
+  <!-- Modal: Publicar Nueva Vacante (Modo Empleador Mype) -->
+  <div id="modal-new-job" class="modal is-hidden" role="dialog" aria-modal="true" aria-labelledby="modal-job-title">
+    <div class="modal__backdrop" data-close-modal="modal-new-job"></div>
+    <div class="modal__dialog">
+      <div class="modal__header">
+        <h2 id="modal-job-title">Publicar nueva vacante Mype</h2>
+        <button type="button" class="icon-btn" data-close-modal="modal-new-job" aria-label="Cerrar ventana">&times;</button>
+      </div>
+      <form id="form-new-job" class="form-stack">
+        <div class="form-group">
+          <label for="new-job-title">Nombre del puesto *</label>
+          <input type="text" id="new-job-title" class="input" required placeholder="Ej. Asistente de Tienda y Caja" />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="new-job-company">Nombre de la Mype *</label>
+            <input type="text" id="new-job-company" class="input" required value="Minimarket & Café Killa" />
+          </div>
+          <div class="form-group">
+            <label for="new-job-district">Distrito *</label>
+            <select id="new-job-district" class="select" required>
+              <option value="San Miguel">San Miguel</option>
+              <option value="Miraflores">Miraflores</option>
+              <option value="Cercado de Lima">Cercado de Lima</option>
+              <option value="Santiago de Surco">Santiago de Surco</option>
+              <option value="Los Olivos">Los Olivos</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="new-job-salary">Remuneración mensual (S/) *</label>
+            <input type="text" id="new-job-salary" class="input" required placeholder="Ej. S/ 1,350 + bonos" />
+          </div>
+          <div class="form-group">
+            <label for="new-job-modality">Modalidad *</label>
+            <select id="new-job-modality" class="select" required>
+              <option value="Presencial">Presencial</option>
+              <option value="Part-Time">Part-Time</option>
+              <option value="Híbrido">Híbrido</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="new-job-category">Rubro Mype *</label>
+          <select id="new-job-category" class="select" required>
+            <option value="Comercio y Ventas">Comercio y Ventas</option>
+            <option value="Gastronomía">Gastronomía</option>
+            <option value="Tecnología y Soporte">Tecnología y Soporte</option>
+            <option value="Logística y Almacén">Logística y Almacén</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="new-job-schedule">Horario laboral *</label>
+          <input type="text" id="new-job-schedule" class="input" required placeholder="Ej. Lunes a Sábado, 8:00 a.m. - 4:30 p.m." />
+        </div>
+        <div class="form-group">
+          <label for="new-job-desc">Descripción y requisitos clave *</label>
+          <textarea id="new-job-desc" class="textarea" rows="3" required placeholder="Describe las tareas principales y requisitos básicos..."></textarea>
+        </div>
+        <div class="modal__footer">
+          <button type="button" class="btn btn--ghost" data-close-modal="modal-new-job">Cancelar</button>
+          <button type="submit" class="btn btn--primary">Publicar vacante</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Notificación Accesible (Toast) -->
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <footer class="footer" role="contentinfo">
+    <div class="container footer__inner">
+      <p><strong>Conecta Empleo</strong> &mdash; Prototipo Funcional UX/UI (1ASI0784 HCI for UX Design, UPC).</p>
+      <p>Diseñado bajo estándares de accesibilidad WCAG 2.1 AA y enfoque centrado en el usuario.</p>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>
