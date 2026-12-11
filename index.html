@@ -3,29 +3,41 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Conecta Empleo: Plataforma web accesible que conecta a Mypes con talento local de forma rápida y transparente." />
-  <title>Conecta Empleo | Talento Local y Mypes</title>
+  <meta name="description" content="Conecta Empleo - Interfaz 1: Exploración y búsqueda de vacantes en Mypes locales verificadas." />
+  <title>Conecta Empleo | 1. Explorar Vacantes</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
-<body>
+<body data-page="explore">
   <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
 
   <!-- Barra de Navegación Principal -->
   <header class="topbar" role="banner">
     <div class="container topbar__inner">
-      <div class="brand">
+      <a href="./index.html" class="brand" aria-label="Ir al inicio de Conecta Empleo">
         <span class="brand__logo" aria-hidden="true">CE</span>
         <div>
           <span class="brand__name">Conecta Empleo</span>
           <span class="brand__tag">Red Mype &amp; Talento Local</span>
         </div>
-      </div>
+      </a>
+
+      <!-- Navegación entre las 3 interfaces HTML -->
+      <nav class="main-nav" aria-label="Navegación entre interfaces">
+        <a href="./index.html" class="main-nav__link is-active" aria-current="page">
+          1. Explorar Vacantes <span id="nav-jobs-count" class="nav-badge">6</span>
+        </a>
+        <a href="./detalle.html" class="main-nav__link">
+          2. Detalle y Postulación
+        </a>
+        <a href="./postulaciones.html" class="main-nav__link">
+          3. <span id="nav-apps-label">Mis Postulaciones</span> <span id="nav-apps-count" class="nav-badge">2</span>
+        </a>
+      </nav>
 
       <div class="topbar__controls">
-        <!-- Selector de Rol para demostración UX completa -->
         <div class="role-switch" role="group" aria-label="Cambiar vista de usuario">
           <button type="button" class="role-switch__btn is-active" data-role="candidate" aria-pressed="true">
             Postulante
@@ -35,7 +47,6 @@
           </button>
         </div>
 
-        <!-- Control de Accesibilidad: Tamaño de fuente -->
         <button type="button" id="toggle-font-btn" class="btn btn--ghost btn--sm" aria-pressed="false" title="Aumentar tamaño de letra">
           A+ <span class="sr-only">Aumentar tamaño de texto</span>
         </button>
@@ -48,10 +59,10 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="container hero__grid">
         <div class="hero__copy">
-          <span class="badge badge--accent">Empleo formal y cercano en tu distrito</span>
+          <span class="badge badge--accent">Interfaz 1 de 3 &bull; Exploración de Ofertas</span>
           <h1 id="hero-title" class="hero__title">Conectamos Mypes verificadas con talento local sin procesos eternos</h1>
           <p class="hero__subtitle">
-            Encuentra vacantes con salario transparente, horarios claros y respuesta directa del dueño o encargado del negocio.
+            Filtra por distrito, modalidad y rubro. Todas las ofertas muestran remuneración clara y respuesta directa del encargado del negocio.
           </p>
           <div class="hero__stats" aria-label="Indicadores clave de la plataforma">
             <div class="stat-pill">
@@ -87,7 +98,7 @@
             </ul>
             <div class="profile-card__footer">
               <span>Perfil completado al <strong>95%</strong></span>
-              <button type="button" id="btn-go-applications" class="link-btn">Ver mis postulaciones &rarr;</button>
+              <a href="./postulaciones.html" class="link-btn">Ver mis postulaciones &rarr;</a>
             </div>
           </div>
 
@@ -102,7 +113,7 @@
             <p class="profile-card__desc">
               Publica vacantes en menos de 2 minutos y gestiona postulantes de tu zona con estados claros.
             </p>
-            <button type="button" id="btn-open-new-job" class="btn btn--primary btn--full">
+            <button type="button" class="btn btn--primary btn--full js-open-new-job">
               + Publicar nueva vacante
             </button>
           </div>
@@ -110,24 +121,18 @@
       </div>
     </section>
 
-    <!-- Navegación Secundaria por Pestañas -->
-    <div class="container">
-      <nav class="tabs" role="tablist" aria-label="Secciones principales">
-        <button type="button" role="tab" id="tab-explore" class="tab is-active" aria-selected="true" aria-controls="panel-explore">
-          Explorar Vacantes <span id="badge-jobs-count" class="tab__count">6</span>
-        </button>
-        <button type="button" role="tab" id="tab-applications" class="tab" aria-selected="false" aria-controls="panel-applications">
-          <span id="tab-applications-label">Mis Postulaciones</span>
-          <span id="badge-apps-count" class="tab__count">2</span>
-        </button>
-      </nav>
-    </div>
+    <!-- Catálogo de Vacantes -->
+    <section class="container section" aria-labelledby="catalog-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="catalog-heading" class="section-title">Vacantes disponibles en tu distrito</h2>
+          <p class="section-desc">Selecciona cualquier oferta para revisar sus requisitos completos y postular en la siguiente pantalla.</p>
+        </div>
+      </div>
 
-    <!-- PANEL 1: EXPLORAR VACANTES -->
-    <section id="panel-explore" class="container section" role="tabpanel" aria-labelledby="tab-explore">
       <!-- Barra de Búsqueda y Filtros Multicriterio -->
       <form id="filter-form" class="filter-bar" role="search" aria-label="Filtrar ofertas laborales">
-        <div class="filter-bar__field filter-bar__field--grow">
+        <div class="filter-bar__field">
           <label for="search-input" class="filter-bar__label">Puesto, empresa o habilidad</label>
           <input
             type="search"
@@ -180,35 +185,8 @@
         <button type="button" id="btn-reset-filters" class="btn btn--ghost btn--sm">Limpiar filtros</button>
       </div>
 
-      <!-- Layout Principal: Lista de Tarjetas + Panel de Detalle -->
-      <div class="workspace">
-        <div>
-          <div class="workspace__header">
-            <p id="results-summary" class="results-summary" aria-live="polite">Mostrando 6 vacantes disponibles</p>
-          </div>
-          <div id="jobs-list" class="jobs-grid" role="list"></div>
-        </div>
-
-        <!-- Panel Lateral de Detalle de Oferta -->
-        <aside id="job-detail-panel" class="detail-card" aria-label="Detalle de la vacante seleccionada">
-          <!-- Renderizado dinámico por app.js -->
-        </aside>
-      </div>
-    </section>
-
-    <!-- PANEL 2: SEGUIMIENTO DE POSTULACIONES / GESTIÓN MYPE -->
-    <section id="panel-applications" class="container section is-hidden" role="tabpanel" aria-labelledby="tab-applications">
-      <div class="section-head">
-        <div>
-          <h2 id="tracking-heading" class="section-title">Seguimiento transparente de tus postulaciones</h2>
-          <p id="tracking-subtitle" class="section-desc">
-            Revisa en tiempo real cada etapa del proceso y los comentarios directos de las Mypes.
-          </p>
-        </div>
-        <button type="button" id="btn-reset-demo" class="btn btn--ghost btn--sm">Restaurar datos demo</button>
-      </div>
-
-      <div id="applications-container" class="applications-list"></div>
+      <p id="results-summary" class="results-summary" aria-live="polite">Mostrando 6 vacantes disponibles</p>
+      <div id="jobs-list" class="jobs-catalog" role="list"></div>
     </section>
   </main>
 
@@ -280,13 +258,12 @@
     </div>
   </div>
 
-  <!-- Notificación Accesible (Toast) -->
   <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 
   <footer class="footer" role="contentinfo">
     <div class="container footer__inner">
       <p><strong>Conecta Empleo</strong> &mdash; Prototipo Funcional UX/UI (1ASI0784 HCI for UX Design, UPC).</p>
-      <p>Diseñado bajo estándares de accesibilidad WCAG 2.1 AA y enfoque centrado en el usuario.</p>
+      <p>Interfaz 1: Explorar Vacantes &bull; Estándar WCAG 2.1 AA.</p>
     </div>
   </footer>
 

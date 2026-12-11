@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Conecta Empleo - Interfaz 3: Seguimiento transparente de postulaciones y gestión de candidatos Mype." />
+  <title>Conecta Empleo | 3. Mis Postulaciones</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body data-page="applications">
+  <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+
+  <!-- Barra de Navegación Principal -->
+  <header class="topbar" role="banner">
+    <div class="container topbar__inner">
+      <a href="./index.html" class="brand" aria-label="Ir al inicio de Conecta Empleo">
+        <span class="brand__logo" aria-hidden="true">CE</span>
+        <div>
+          <span class="brand__name">Conecta Empleo</span>
+          <span class="brand__tag">Red Mype &amp; Talento Local</span>
+        </div>
+      </a>
+
+      <!-- Navegación entre las 3 interfaces HTML -->
+      <nav class="main-nav" aria-label="Navegación entre interfaces">
+        <a href="./index.html" class="main-nav__link">
+          1. Explorar Vacantes <span id="nav-jobs-count" class="nav-badge">6</span>
+        </a>
+        <a href="./detalle.html" class="main-nav__link">
+          2. Detalle y Postulación
+        </a>
+        <a href="./postulaciones.html" class="main-nav__link is-active" aria-current="page">
+          3. <span id="nav-apps-label">Mis Postulaciones</span> <span id="nav-apps-count" class="nav-badge">2</span>
+        </a>
+      </nav>
+
+      <div class="topbar__controls">
+        <div class="role-switch" role="group" aria-label="Cambiar vista de usuario">
+          <button type="button" class="role-switch__btn is-active" data-role="candidate" aria-pressed="true">
+            Postulante
+          </button>
+          <button type="button" class="role-switch__btn" data-role="employer" aria-pressed="false">
+            Empleador Mype
+          </button>
+        </div>
+
+        <button type="button" id="toggle-font-btn" class="btn btn--ghost btn--sm" aria-pressed="false" title="Aumentar tamaño de letra">
+          A+ <span class="sr-only">Aumentar tamaño de texto</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="main">
+    <section class="page-banner">
+      <div class="container page-banner__inner">
+        <div>
+          <span class="badge badge--accent">Interfaz 3 de 3 &bull; Seguimiento y Retroalimentación</span>
+          <h1 id="tracking-heading" class="page-banner__title">Seguimiento transparente de tus postulaciones</h1>
+          <p id="tracking-subtitle" class="section-desc">
+            Revisa en tiempo real cada etapa del proceso y los comentarios directos de las Mypes.
+          </p>
+        </div>
+
+        <div class="page-banner__actions">
+          <button type="button" class="btn btn--primary btn--sm js-open-new-job is-hidden" id="btn-banner-new-job">
+            + Publicar vacante
+          </button>
+          <a href="./index.html" class="btn btn--secondary btn--sm">Explorar más vacantes</a>
+          <button type="button" id="btn-reset-demo" class="btn btn--ghost btn--sm">Restaurar datos demo</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="container section">
+      <!-- Indicadores Resumen -->
+      <div id="apps-kpi-grid" class="kpi-grid" aria-label="Resumen de estado de postulaciones"></div>
+
+      <!-- Listado de Postulaciones -->
+      <div id="applications-container" class="applications-list"></div>
+    </section>
+  </main>
+
+  <!-- Modal: Publicar Nueva Vacante (Modo Empleador Mype) -->
+  <div id="modal-new-job" class="modal is-hidden" role="dialog" aria-modal="true" aria-labelledby="modal-job-title">
+    <div class="modal__backdrop" data-close-modal="modal-new-job"></div>
+    <div class="modal__dialog">
+      <div class="modal__header">
+        <h2 id="modal-job-title">Publicar nueva vacante Mype</h2>
+        <button type="button" class="icon-btn" data-close-modal="modal-new-job" aria-label="Cerrar ventana">&times;</button>
+      </div>
+      <form id="form-new-job" class="form-stack">
+        <div class="form-group">
+          <label for="new-job-title">Nombre del puesto *</label>
+          <input type="text" id="new-job-title" class="input" required placeholder="Ej. Asistente de Tienda y Caja" />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="new-job-company">Nombre de la Mype *</label>
+            <input type="text" id="new-job-company" class="input" required value="Minimarket & Café Killa" />
+          </div>
+          <div class="form-group">
+            <label for="new-job-district">Distrito *</label>
+            <select id="new-job-district" class="select" required>
+              <option value="San Miguel">San Miguel</option>
+              <option value="Miraflores">Miraflores</option>
+              <option value="Cercado de Lima">Cercado de Lima</option>
+              <option value="Santiago de Surco">Santiago de Surco</option>
+              <option value="Los Olivos">Los Olivos</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="new-job-salary">Remuneración mensual (S/) *</label>
+            <input type="text" id="new-job-salary" class="input" required placeholder="Ej. S/ 1,350 + bonos" />
+          </div>
+          <div class="form-group">
+            <label for="new-job-modality">Modalidad *</label>
+            <select id="new-job-modality" class="select" required>
+              <option value="Presencial">Presencial</option>
+              <option value="Part-Time">Part-Time</option>
+              <option value="Híbrido">Híbrido</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="new-job-category">Rubro Mype *</label>
+          <select id="new-job-category" class="select" required>
+            <option value="Comercio y Ventas">Comercio y Ventas</option>
+            <option value="Gastronomía">Gastronomía</option>
+            <option value="Tecnología y Soporte">Tecnología y Soporte</option>
+            <option value="Logística y Almacén">Logística y Almacén</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="new-job-schedule">Horario laboral *</label>
+          <input type="text" id="new-job-schedule" class="input" required placeholder="Ej. Lunes a Sábado, 8:00 a.m. - 4:30 p.m." />
+        </div>
+        <div class="form-group">
+          <label for="new-job-desc">Descripción y requisitos clave *</label>
+          <textarea id="new-job-desc" class="textarea" rows="3" required placeholder="Describe las tareas principales y requisitos básicos..."></textarea>
+        </div>
+        <div class="modal__footer">
+          <button type="button" class="btn btn--ghost" data-close-modal="modal-new-job">Cancelar</button>
+          <button type="submit" class="btn btn--primary">Publicar vacante</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <footer class="footer" role="contentinfo">
+    <div class="container footer__inner">
+      <p><strong>Conecta Empleo</strong> &mdash; Prototipo Funcional UX/UI (1ASI0784 HCI for UX Design, UPC).</p>
+      <p>Interfaz 3: Seguimiento de Postulaciones &bull; Estándar WCAG 2.1 AA.</p>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>
